@@ -1,0 +1,189 @@
+﻿@page "/vs-computer"
+@using Microsoft.JSInterop
+@rendermode InteractiveAuto
+@inject IJSRuntime JSRuntime
+
+@if (!_startGame)
+{
+    <BoardSetup ShipList="_shipList1" OnContinueClick="OnContinueClick" />
+}
+else
+{
+    if (_player1Turn)
+    {
+        <BoardPlay @ref="player2Board" ShipList="_shipList2" GameBoard="_gameBoard2" PlayerMoves="_player2Moves" OnTurnOver="OnTurnOver" ShowShips="false" IsComputer="false"/>
+    }
+    else
+    {
+        <BoardPlay @ref="player1Board" ShipList="_shipList1" GameBoard="_gameBoard1" PlayerMoves="_player1Moves" OnTurnOver="OnTurnOver" ShowShips="true" IsComputer="true"/>
+    }
+}
+
+@code 
+{
+    private bool _startGame = false;
+    private static bool _player1Turn = true;
+    private BoardPlay? player1Board;
+    private BoardPlay? player2Board;
+
+    private BoardItem[,] _gameBoard1  = new BoardItem[10, 10];
+    private List<ShipPoint> _player1Moves = new List<ShipPoint>();
+
+    private List<Ship> _shipList1 = new List<Ship>()
+    {
+        new Ship() { Row = 1, Col = 0, ShipType = ShipType.AircraftCarrier, ShipOrientation = ShipOrientation.LeftRight },
+        new Ship() { Row = 2, Col = 0, ShipType = ShipType.Battleship, ShipOrientation = ShipOrientation.LeftRight },
+        new Ship() { Row = 3, Col = 0, ShipType = ShipType.Cruiser, ShipOrientation = ShipOrientation.LeftRight },
+        new Ship() { Row = 4, Col = 0, ShipType = ShipType.Submarine, ShipOrientation = ShipOrientation.LeftRight },
+        new Ship() { Row = 5, Col = 0, ShipType = ShipType.Destroyer, ShipOrientation = ShipOrientation.LeftRight }
+    };
+
+    private BoardItem[,] _gameBoard2 = new BoardItem[10, 10];
+    private List<ShipPoint> _player2Moves = new List<ShipPoint>();
+
+    private List<Ship> _shipList2 = new List<Ship>()
+    {
+        new Ship() { Row = 1, Col = 0, ShipType = ShipType.AircraftCarrier, ShipOrientation = ShipOrientation.LeftRight },
+        new Ship() { Row = 2, Col = 0, ShipType = ShipType.Battleship, ShipOrientation = ShipOrientation.LeftRight },
+        new Ship() { Row = 3, Col = 0, ShipType = ShipType.Cruiser, ShipOrientation = ShipOrientation.LeftRight },
+        new Ship() { Row = 4, Col = 0, ShipType = ShipType.Submarine, ShipOrientation = ShipOrientation.LeftRight },
+        new Ship() { Row = 5, Col = 0, ShipType = ShipType.Destroyer, ShipOrientation = ShipOrientation.LeftRight }
+    };
+
+    private static Func<Task>? NextPlayersTurnAsync;
+    private static Func<Task>? NextCompterTurnAxync;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+        NextPlayersTurnAsync = OnTurnOverAsync;
+        NextCompterTurnAxync = OnNextCompterTurnAsync;
+    }
+
+    private void OnContinueClick()
+    {
+        _startGame = true;
+        _shipList2 = RandomShips(_shipList2);
+        _gameBoard1 = InitalizeBoard(_shipList1, _gameBoard1);
+        _gameBoard2 = InitalizeBoard(_shipList2, _gameBoard2);
+    }
+
+    private List<Ship> RandomShips(List<Ship> shipList)
+    {
+        Random random = new Random();
+        shipList.Clear();
+        foreach (var shipType in Enum.GetValues<ShipType>())
+        {
+            Ship newShip = new Ship();
+            do
+            {
+                newShip.ShipType = shipType;
+                newShip.Row = random.Next(9);
+                newShip.Col = random.Next(9);
+                newShip.ShipOrientation = random.Next(2) == 0 ? ShipOrientation.LeftRight : ShipOrientation.TopDown;
+                System.Diagnostics.Debug.WriteLine($"{newShip.Row}, {newShip.Col}, {newShip.ShipOrientation.ToString()}, {newShip.ShipType.ToString()}");
+            } while (!IsShipValid(newShip, shipList));
+
+            shipList.Add(newShip);
+        }
+        return shipList;
+    }
+
+    private bool IsShipValid(Ship newShip, List<Ship> shipList)
+    {
+        // Check if new ship has enought space to fit on the board.
+        if (newShip.ShipOrientation == ShipOrientation.LeftRight)
+        {
+            if (newShip.Col > 9 - newShip.GetSize())
+                return false;
+        }
+
+        if (newShip.ShipOrientation == ShipOrientation.TopDown)
+        {
+            if (newShip.Row > 9 - newShip.GetSize())
+                return false;
+        }
+
+        // Check if new ship overlap with any other ship.
+        List<ShipPoint> newShipPoints = newShip.GetShipPoints();
+        foreach (var ship in shipList)
+        {
+            List<ShipPoint> shipPoints = ship.GetShipPoints();
+            if (newShipPoints.Any(a => shipPoints.Any(b => b.Row == a.Row && b.Col == a.Col)))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private BoardItem[,] InitalizeBoard(List<Ship> shipList, BoardItem[,] gameBoard)
+    {
+        for (int row = 0; row < 10; row++)
+        {
+            for (int col = 0; col < 10; col++)
+            {
+                gameBoard[row, col] = new BoardItem { ShipType = ShipType.None, Status = MoveStatus.None };
+            }
+        }
+        return LoadBoardShips(shipList, gameBoard);
+    }
+
+    private BoardItem[,] LoadBoardShips(List<Ship> shipList, BoardItem[,] gameBoard)
+    {
+        foreach (var ship in shipList)
+        {
+            for (int i = 0; i < ship.ShipSpaces; i++)
+            {
+                if (ship.ShipOrientation == ShipOrientation.TopDown)
+                {
+                    gameBoard[ship.Row + i, ship.Col] = new BoardItem { ShipType = ship.ShipType };
+                }
+                else
+                {
+                    gameBoard[ship.Row, ship.Col + i] = new BoardItem { ShipType = ship.ShipType };
+                }
+            }
+        }
+        return gameBoard;
+    }
+
+    private void OnTurnOver()
+    {
+        JSRuntime.InvokeVoidAsync("nextPlayersTurn");
+    }
+
+    private async Task OnTurnOverAsync()
+    {
+        _player1Turn = !_player1Turn;
+        StateHasChanged();
+        if (!_player1Turn)
+        {
+            await JSRuntime.InvokeVoidAsync("nextComputerTurn");
+        }
+    }
+
+    private async Task OnNextCompterTurnAsync()
+    {
+        await player1Board!.ComputerMoveAsync();
+    }
+
+    [JSInvokable("TurnIsOver")]
+    public static async Task TurnIsOver()
+    {
+        if (NextPlayersTurnAsync is { } actionAsync)
+        {
+            await actionAsync();
+        }
+    }
+
+    [JSInvokable]
+    public static async Task ComputerTurnIsOver()
+    {
+        if (NextCompterTurnAxync is { } actionAsync)
+        {
+            await actionAsync();
+        }
+    }
+}

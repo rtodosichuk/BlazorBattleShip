@@ -1,0 +1,63 @@
+﻿<div class="m-2 w-[200px] px-4">
+    <div class="text-2xl font-bold text-gray-400 underline">Ship Hits</div>
+    <div class="mt-2 flex gap-1">
+        @foreach (var item in AircraftCarrierItems)
+        {
+            <div class="size-[24px] @(AircraftCarrierItems.Count(s => s.Status == MoveStatus.Sunk) == AircraftCarrierItems.Count() ? "bg-gray-500" : "bg-blue-500/30")"></div>
+        }
+    </div>
+    <div class="text-xl font-medium text-gray-400">Aircraft Carrier</div>
+
+    <div class="mt-2 flex gap-1">
+        @foreach (var item in BattleShipItems)
+        {
+            <div class="size-[24px] @(BattleShipItems.Count(s => s.Status == MoveStatus.Sunk) == BattleShipItems.Count() ? "bg-gray-500" : "bg-blue-500/30")"></div>
+        }
+    </div>
+    <div class="text-xl font-medium text-gray-400">Battleship</div>
+    
+    <div class="mt-2 flex gap-1">
+        @foreach (var item in CruiserItems)
+        {
+            <div class="size-[24px] @(CruiserItems.Count(s => s.Status == MoveStatus.Sunk) == CruiserItems.Count() ? "bg-gray-500" : "bg-blue-500/30")"></div>
+        }
+    </div>
+    <div class="text-xl font-medium text-gray-400">Cruiser</div>
+
+    <div class="mt-2 flex gap-1">
+        @foreach (var item in SubmarineItems)
+        {
+            <div class="size-[24px] @(SubmarineItems.Count(s => s.Status == MoveStatus.Sunk) == SubmarineItems.Count() ? "bg-gray-500" : "bg-blue-500/30")"></div>
+        }
+    </div>
+    <div class="text-xl font-medium text-gray-400">Submarine</div>
+
+    <div class="mt-2 flex gap-1">
+        @foreach (var item in DestroyerItems)
+        {
+            <div class="size-[24px] @(DestroyerItems.Count(s => s.Status == MoveStatus.Sunk) == DestroyerItems.Count() ? "bg-gray-500" : "bg-blue-500/30")"></div>
+        }
+    </div>
+    <div class="text-xl font-medium text-gray-400">Destroyer</div>
+</div>
+
+@code
+{
+    [Parameter]
+    public BoardItem[,] GameBoard { get; set; } = new BoardItem[10, 10];
+
+    private List<BoardItem> AircraftCarrierItems = new List<BoardItem>();
+    private List<BoardItem> BattleShipItems = new List<BoardItem>();
+    private List<BoardItem> CruiserItems = new List<BoardItem>();
+    private List<BoardItem> SubmarineItems = new List<BoardItem>();
+    private List<BoardItem> DestroyerItems = new List<BoardItem>();
+
+    protected override void OnInitialized()
+    {
+        AircraftCarrierItems = GameBoard.Cast<BoardItem>().Where(s => s.ShipType == ShipType.AircraftCarrier).ToList();
+        BattleShipItems = GameBoard.Cast<BoardItem>().Where(s => s.ShipType == ShipType.Battleship).ToList();
+        CruiserItems = GameBoard.Cast<BoardItem>().Where(s => s.ShipType == ShipType.Cruiser).ToList();
+        SubmarineItems = GameBoard.Cast<BoardItem>().Where(s => s.ShipType == ShipType.Submarine).ToList();
+        DestroyerItems = GameBoard.Cast<BoardItem>().Where(s => s.ShipType == ShipType.Destroyer).ToList();
+    }
+}

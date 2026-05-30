@@ -1,0 +1,422 @@
+﻿@page "/setup"
+
+@rendermode InteractiveAuto
+<span class="text-xl text-white">
+@RendererInfo.Name
+</span>
+@if (RendererInfo.Name == "Server")
+{
+    <div class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden">
+        <div class="flex flex-col items-center justify-center">
+            <div class="flex h-fit flex-col items-center gap-y-2 overflow-y-auto overscroll-contain rounded-2xl bg-gray-50/80 p-10">
+                <p class="bg-gradient-to-t text-transparent w-full from-blue-700 via-blue-600 to-blue-200 bg-clip-text pb-3 text-center text-7xl font-extrabold">Board Setup</p>
+                <div class="flex-col-2 flex">
+                    <div class="relative size-[550px] font-bold text-gray-400">
+                        <div class="absolute grid grid-cols-11 text-[30px]">
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center">1</div>
+                            <div class="size-[50px] text-center">2</div>
+                            <div class="size-[50px] text-center">3</div>
+                            <div class="size-[50px] text-center">4</div>
+                            <div class="size-[50px] text-center">5</div>
+                            <div class="size-[50px] text-center">6</div>
+                            <div class="size-[50px] text-center">7</div>
+                            <div class="size-[50px] text-center">8</div>
+                            <div class="size-[50px] text-center">9</div>
+                            <div class="size-[50px] text-center">10</div>
+                            <!-- Row A -->
+                            <div class="size-[50px] text-center">A</div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <!-- Row B -->
+                            <div class="size-[50px] text-center">B</div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <!--  Row C -->
+                            <div class="size-[50px] text-center">C</div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <!-- Row D -->
+                            <div class="size-[50px] text-center">D</div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <!-- Row E -->
+                            <div class="size-[50px] text-center">E</div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <!-- Row F -->
+                            <div class="size-[50px] text-center">F</div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <!-- Row G -->
+                            <div class="size-[50px] text-center">G</div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <!-- Row H -->
+                            <div class="size-[50px] text-center">H</div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <!-- Row I -->
+                            <div class="size-[50px] text-center">I</div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <!-- Row J -->
+                            <div class="size-[50px] text-center">J</div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                            <div class="size-[50px] text-center"></div>
+                        </div>
+                        <div class="absolute ms-[50px] mt-[50px] grid grid-cols-10 bg-blue-300">
+                            @for (int row = 0; row < 10; row++)
+                            {
+                                for (int col = 0; col < 10; col++)
+                                {
+                                    <div class="border-1 size-[50px] border-gray-600/40 text-center">
+                                        <DrawShip GameBoard="_playerBoard" Row="@row" Col="@col" OnShipClick="OnShipClick" />
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                    <div class="relative w-[300px]">
+                        <div class="mt-[200px] flex flex-col align-bottom">
+                            <div class="flex flex-row justify-center">
+                                <button @onclick="MoveUp"><i class="fa-solid fa-play fa-3x fa-rotate-270 text-gray-400 hover:text-gray-500 active:text-gray-300"></i></button>
+                            </div>
+                            <div class="flex flex-row justify-center">
+                                <button @onclick="MoveLeft"><i class="fa-solid fa-play fa-3x fa-rotate-180 text-gray-400 hover:text-gray-500 active:text-gray-300"></i></button>
+                                <div class="w-[56px]"></div>
+                                <button @onclick="MoveRight"><i class="fa-solid fa-play fa-3x fa-rotate-0 text-gray-400 hover:text-gray-500 active:text-gray-300"></i></button>
+                            </div>
+                            <div class="flex flex-row justify-center">
+                                <button @onclick="MoveDown"><i class="fa-solid fa-play fa-3x fa-rotate-90 text-gray-400 hover:text-gray-500 active:text-gray-300"></i></button>
+                            </div>
+                            <div class="flex flex-row justify-center">
+                                <button @onclick="Rotate"><i class="fa-solid fa-refresh fa-3x fa-rotate-270 p-2 text-gray-400 hover:text-gray-500 active:text-gray-300"></i></button>
+                            </div>
+                            <div class="flex flex-row justify-center">
+                                <button @onclick="RandomBoard" class="m-2 rounded bg-gray-400 px-3 py-2 text-white hover:bg-gray-500 active:bg-gray-300">
+                                    <span class="text-3xl font-bold">Random</span>
+                                </button>
+                            </div>
+                            <div class="flex flex-row justify-center">
+                                <button @onclick="ContinueGameAsync" class="m2 rounded bg-blue-700 px-3 py-2 text-white hover:bg-blue-500 active:bg-blue-300">
+                                    <span class="text-3xl font-bold">Continue</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <Loading />
+}
+
+@code
+{
+    [Parameter]
+    public List<Ship> ShipList { get; set; } = [];
+
+    [Parameter]
+    public EventCallback OnContinueClick { get; set; }
+
+    private List<Ship>?[,] _playerBoard = new List<Ship>?[10, 10];
+    private Ship _selectedShip = default!;
+
+    protected override void OnInitialized()
+    {
+        _playerBoard = GetBoard(ShipList);
+        _selectedShip = ShipList.First(s => s.ShipType == ShipType.Destroyer);
+        _selectedShip.IsSelected = true;
+        base.OnInitialized();
+    }
+
+    private void OnShipClick(Ship shipObject)
+    {
+        if (shipObject is not null)
+        {
+            shipObject.IsSelected = true;
+            _selectedShip.IsSelected = false;
+            _selectedShip = shipObject;
+        }
+    }
+
+    private List<Ship>?[,] GetBoard(List<Ship> shipList)
+    {
+        _playerBoard = new List<Ship>[10, 10];
+        for (int row = 0; row < 10; row++)
+        {
+            for (int col = 0; col < 10; col++)
+            {
+                _playerBoard[row, col] = [.. ShipList.Where(s => s.Row == row && s.Col == col)];
+            }
+        }
+
+        return _playerBoard;
+    }
+
+    private void MoveLeft()
+    {
+        // Move selected ship to the left
+        _selectedShip.Col--;
+        if (_selectedShip.Col < 0)
+            _selectedShip.Col = 0;
+        CheckOverlapping();
+        _playerBoard = GetBoard(ShipList);
+    }
+
+    private void MoveRight()
+    {
+        // Move selected ship to the right
+        if (CanMoveRight(_selectedShip))
+        {
+            _selectedShip.Col++;
+            if (_selectedShip.Col > 9)
+                _selectedShip.Col = 9;
+            CheckOverlapping();
+            _playerBoard = GetBoard(ShipList);
+        }
+    }
+
+    private bool CanMoveRight(Ship selectedShip)
+    {
+        int maxCol = 9;
+        if (selectedShip.ShipOrientation == ShipOrientation.LeftRight)
+            maxCol = 9 - selectedShip.GetSize();
+        return selectedShip.Col <= maxCol;
+    }
+
+    private void MoveUp()
+    {
+        // Move selected ship up
+        _selectedShip.Row--;
+        if (_selectedShip.Row < 0)
+            _selectedShip.Row = 0;
+        CheckOverlapping();
+        _playerBoard = GetBoard(ShipList);
+    }
+
+    private void MoveDown()
+    {
+        // Move selected ship down
+        if (CanMoveDown(_selectedShip))
+        {
+            _selectedShip.Row++;
+            if (_selectedShip.Row > 9)
+                _selectedShip.Row = 9;
+            CheckOverlapping();
+            _playerBoard = GetBoard(ShipList);
+        }
+    }
+
+    private void CheckOverlapping()
+    {
+        List<ShipPoint> selectedShipPoints = _selectedShip.GetShipPoints();
+        _selectedShip.IsValid = true;
+
+        foreach (var ship in ShipList)
+        {
+            if (ship != _selectedShip)
+            {
+                // Check if ship overlaps the _selectedShip set both ships to invalid.
+                List<ShipPoint> shipPoints = ship.GetShipPoints();
+                var HasIntersect = selectedShipPoints.Any(a => shipPoints.Any(b => b.Row == a.Row && b.Col == a.Col));
+                if (HasIntersect)
+                {
+                    _selectedShip.IsValid = false;
+                    ship.IsValid = false;
+                }
+                else
+                {
+                    if (_selectedShip.IsValid)
+                        _selectedShip.IsValid = true;
+                    ship.IsValid = true;
+                }
+            }
+        }
+    }
+
+    private bool CanMoveDown(Ship selectedShip)
+    {
+        int maxRow = 9;
+        if (selectedShip.ShipOrientation == ShipOrientation.TopDown)
+            maxRow = 9 - selectedShip.GetSize();
+        return selectedShip.Row <= maxRow;
+    }
+
+    private void Rotate()
+    {
+        if (CanRotate(_selectedShip))
+        {
+            _selectedShip.ShipOrientation = _selectedShip.ShipOrientation == ShipOrientation.LeftRight ? ShipOrientation.TopDown : ShipOrientation.LeftRight;
+            CheckOverlapping();
+            _playerBoard = GetBoard(ShipList);
+        }
+    }
+
+    private bool CanRotate(Ship selectedShip)
+    {
+        if (selectedShip.ShipOrientation == ShipOrientation.LeftRight)
+        {
+            // Moving from left right to top down orientation.
+            return selectedShip.Row + selectedShip.GetSize() - 1 <= 9;
+        }
+        else
+        {
+            // Moving from top down to left right orientation.
+            return selectedShip.Col + selectedShip.GetSize() - 1 <= 9;
+        }
+    }
+
+    private void RandomBoard()
+    {
+        Random random = new Random();
+        ShipList.Clear();
+        foreach (var shipType in Enum.GetValues<ShipType>())
+        {
+            Ship newShip = new Ship();
+            do
+            {
+                newShip.ShipType = shipType;
+                newShip.Row = random.Next(9);
+                newShip.Col = random.Next(9);
+                newShip.ShipOrientation = random.Next(2) == 0 ? ShipOrientation.LeftRight : ShipOrientation.TopDown;
+                System.Diagnostics.Debug.WriteLine($"{newShip.Row}, {newShip.Col}, {newShip.ShipOrientation.ToString()}, {newShip.ShipType.ToString()}");
+            } while (!IsShipValid(newShip, ShipList));
+
+            ShipList.Add(newShip);
+        }
+        _playerBoard = GetBoard(ShipList);
+    }
+
+    private bool IsShipValid(Ship newShip, List<Ship> shipList)
+    {
+        // Check if new ship has enought space to fit on the board.
+        if (newShip.ShipOrientation == ShipOrientation.LeftRight)
+        {
+            if (newShip.Col > 9 - newShip.GetSize())
+                return false;
+        }
+
+        if (newShip.ShipOrientation == ShipOrientation.TopDown)
+        {
+            if (newShip.Row > 9 - newShip.GetSize())
+                return false;
+        }
+
+        // Check if new ship overlap with any other ship.
+        List<ShipPoint> newShipPoints = newShip.GetShipPoints();
+        foreach (var ship in shipList)
+        {
+            List<ShipPoint> shipPoints = ship.GetShipPoints();
+            if (newShipPoints.Any(a => shipPoints.Any(b => b.Row == a.Row && b.Col == a.Col)))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private async Task ContinueGameAsync()
+    {
+        // Validate the ship placement before continuing
+        if (ShipList.Any(s => !s.IsValid))
+        {
+            // Show an error message or highlight invalid ships
+            return;
+        }
+
+        // Set all the isSelected ships false to avoid rendering selected ships in the next game
+        foreach (var ship in ShipList)
+        {
+            ship.IsSelected = false;
+        }
+
+        await OnContinueClick.InvokeAsync();
+    }
+}

@@ -1,0 +1,25 @@
+﻿@page "/counter"
+@rendermode InteractiveAuto
+
+<PageTitle>Counter</PageTitle>
+
+<h1 class="text-bold border-2 m-2 rounded-xl border-amber-800 bg-amber-500 p-4 text-center text-white">Counter</h1>
+
+<p role="status" class="text-bold text-amber-500 italic">Current count: @currentCount</p>
+<p class="text-amber-500">@test</p>
+<br />
+
+<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+
+@code
+{
+    private int currentCount = 0;
+
+    [CascadingParameter(Name = "Foo")]
+    public string? test { get; set; }
+
+    private void IncrementCount()
+    {
+        currentCount++;
+    }
+}

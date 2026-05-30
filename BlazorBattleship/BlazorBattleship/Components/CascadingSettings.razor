@@ -1,0 +1,11 @@
+﻿<CascadingValue Value="@this">
+    @ChildContent
+</CascadingValue>
+
+@code
+{
+    [Parameter]
+    public RenderFragment ChildContent { get; set; }
+
+    public Settings Settings = new Settings() { Test = "Testing Testing Testing 123!!!" };
+}

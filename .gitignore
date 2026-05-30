@@ -1,0 +1,107 @@
+# Compiled files
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.so
+*.dylib
+
+# NuGet packages
+*.nupkg
+*.snupkg
+*.nuget.props
+*.nuget.targets
+packages/
+.nuget/
+
+# Visual Studio
+.vs/
+.vscode/
+*.sln.iml
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vcxproj.filters
+*.vcxproj.user
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Rider
+.idea/
+*.sln.iml
+*.DotSettings.user
+*.sln.DotSettings.user
+
+# Build results
+Debug/
+Release/
+x64/
+x86/
+
+# Visual Studio cache/options
+.vscode/
+*.VisualState.xml
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+
+# Test Results
+TestResults/
+*.trx
+*.coverage
+
+# Coverage reports
+coverage/
+*.opencover.xml
+*.opencoverage.xml
+
+# BenchmarkDotNet
+BenchmarkDotNet.Artifacts/
+
+# Local Tunnel
+.localtunnel
+
+# Rider cache
+.idea/
+
+# User-specific files
+launchSettings.json
+secrets.json
+appsettings.local.json
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.logs
+*.swp
+*.swo
+*~
+
+# OS files
+Thumbs.db
+.DS_Store
+.env
+.env.local
+
+# Application specific
+*.db
+*.sqlite
+*.sqlite3
+
+# Azure
+.azure/
+local.settings.json
+
+# Misc
+.trash/
+.cache/
+node_modules/
+dist/

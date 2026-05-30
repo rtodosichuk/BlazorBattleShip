@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="150"
+   height="50"
+   viewBox="0 0 150 50"
+   version="1.1"
+   id="cruiser"
+   sodipodi:docname="cruiser-s.svg"
+   inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="7.5866667"
+     inkscape:cx="75"
+     inkscape:cy="25.043937"
+     inkscape:window-width="1920"
+     inkscape:window-height="1058"
+     inkscape:window-x="-6"
+     inkscape:window-y="-6"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="cruiser" />
+  <defs
+     id="defs1" />
+  <g
+     id="layer1"
+     transform="matrix(1.0002215,0,0,0.98305059,-0.14217326,0.08443685)"
+     style="fill:#6bbfc7;fill-opacity:1;stroke:#478585;stroke-opacity:1">
+    <path
+       style="fill:#6bbfc7;stroke:#478585;stroke-width:3.81962;stroke-dasharray:none;fill-opacity:1;stroke-opacity:1"
+       d="m 15.599804,2.5280864 94.291036,0.4263421 c 7.14028,0.032288 37.64856,8.6426735 37.64856,19.9799655 v 2.674301 c 0,11.337298 -29.83348,21.208288 -36.9738,21.24244 L 16.281269,47.302101 C 9.140978,47.336254 2.7111011,37.740555 2.7111011,26.403259 v -3.410737 c 0,-11.3373 5.7484071,-20.496721 12.8887029,-20.4644356 z"
+       id="path1" />
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="150"
+   height="50"
+   viewBox="0 0 149.0 50.0"
+   version="1.1"
+   id="battleship"
+   sodipodi:docname="submarine-s.svg"
+   inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="7.5866667"
+     inkscape:cx="75"
+     inkscape:cy="25.043937"
+     inkscape:window-width="1920"
+     inkscape:window-height="1058"
+     inkscape:window-x="-6"
+     inkscape:window-y="-6"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="battleship" />
+  <defs
+     id="defs1" />
+  <g
+     id="layer1"
+     transform="matrix(0.99639365,0,0,1.0001503,-0.11958842,-0.47341493)">
+    <path
+       id="rect5"
+       style="fill:#6bbfc7;stroke:#478585;stroke-width:3.80292;stroke-dasharray:none;fill-opacity:1;stroke-opacity:1"
+       d="M 30.006744,3.210584 88.254062,3.0351633 C 93.109059,3.0205419 146.93297,16.205077 146.93297,21.483832 v 4.380712 c 0,8.300991 -52.000291,20.722347 -59.119304,20.745417 L 29.104453,46.800228 C 21.986522,46.823296 2.5592641,37.907436 2.5592641,26.653284 v -3.38573 c 0,-11.254158 20.3295479,-20.0355335 27.4474799,-20.05697 z" />
+  </g>
+</svg>

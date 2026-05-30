@@ -1,0 +1,49 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@inject NavigationManager NavigationManager
+
+<PageTitle>Home</PageTitle>
+<CascadingSettings>
+    <div class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden">
+        <div class="flex flex-col items-center justify-center">
+            <div class="flex h-fit max-w-2xl flex-col items-center gap-y-2 overflow-y-auto overscroll-contain rounded-2xl bg-gray-50/80 p-10">
+                <div class="size-[592px] rounded-4xl bg-[url('/images/logo_battleship.png')] bg-cover"></div>
+                @* <p class="bg-gradient-to-t text-transparent from-blue-700 via-blue-600 to-blue-200 bg-clip-text pb-3 text-7xl font-extrabold">Battleship</p> *@
+                <div class="mt-4 flex flex-row justify-center gap-5">
+                    <button @onclick="PlayComputer" class="w-[250px] cursor-pointer rounded bg-blue-700 p-3 font-extrabold text-white hover:bg-blue-400 active:bg-blue-300">
+                        <i class="fa-solid fa-2x fa-desktop"></i><span class="text-3xl font-extrabold"> Play Computer</span>
+                    </button>
+                    <button @onclick="PlayOnline" class="w-[250px] cursor-pointer rounded bg-blue-700 p-3 text-white hover:bg-blue-500 active:bg-blue-300">
+                        <i class="fa-solid fa-2x fa-users"></i><span class="text-3xl font-extrabold"> Online Multiplayer</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <Dialog ShowDialog="_showDialog" Message="Are you sure you want to start a new game." OnAccept="CloseDialog" OnCancel="CancelDialog" />
+    </div>
+</CascadingSettings>
+@code
+{
+    private bool _showDialog = false;
+
+    private void PlayComputer()
+    {
+        _showDialog = true;
+    }
+
+    private void PlayOnline()
+    {
+        _showDialog = true;
+    }
+
+    private void CloseDialog()
+    {
+        _showDialog = false;
+        NavigationManager.NavigateTo("/vs-computer");
+    }
+
+    private void CancelDialog()
+    {
+        _showDialog = false; 
+    }
+}

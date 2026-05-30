@@ -1,0 +1,36 @@
+﻿@if (GameBoard[Row, Col] is not null)
+{
+    @foreach (var ship in GameBoard[Row, Col]!)
+    {
+        <img class="@(GetCSSOrientation(ship)) absolute max-w-none"
+            src="@ship?.GetShipImage()"
+            @onclick="@(()=>OnShipClickEvent(ship))"
+            width="@ship?.Width"
+            height="@ship?.Height" />
+    }
+}
+
+@code
+{
+    [Parameter]
+    public List<Ship>?[,] GameBoard { get; set; } = new List<Ship>?[10, 10];
+
+    [Parameter]
+    public int Row { get; set; } = 0;
+
+    [Parameter]
+    public int Col { get; set; } = 0;
+
+    [Parameter]
+    public EventCallback<Ship?> OnShipClick { get; set; }
+
+    private async Task OnShipClickEvent(Ship? ship)
+    {
+        await OnShipClick.InvokeAsync(ship);
+    }
+
+    private string GetCSSOrientation(Ship ship)
+    {
+        return ship?.ShipOrientation == ShipOrientation.TopDown ? "rot-t" : "rot-l";
+    }
+}

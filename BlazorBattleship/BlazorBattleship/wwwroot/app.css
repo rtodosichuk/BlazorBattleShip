@@ -1,0 +1,16 @@
+body {
+    background: url('images/background.png') no-repeat center center fixed;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+}
+
+.rot-l {
+    transform: translate(0px, -1px);
+}
+
+.rot-t {
+    transform-origin: 0px -1px;
+    transform: translate(50px, 0px) rotate(90deg);
+}

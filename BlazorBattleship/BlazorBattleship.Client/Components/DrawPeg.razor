@@ -1,0 +1,46 @@
+﻿@if (GameBoard[Row, Col] is not null)
+{
+    if (GameBoard[Row, Col].Status == MoveStatus.Miss)
+    {
+        <span class="m-[15px] inline-block h-[20px] w-[20px] cursor-not-allowed rounded-full bg-stone-200"></span>
+    }
+    else if (GameBoard[Row, Col].Status == MoveStatus.Hit)
+    {
+        <span class="m-[15px] inline-block h-[20px] w-[20px] cursor-not-allowed rounded-full bg-rose-600"></span>
+    }
+    else if (GameBoard[Row, Col].Status == MoveStatus.Sunk)
+    {
+        <span class="m-[15px] inline-block h-[20px] w-[20px] cursor-not-allowed rounded-full bg-gray-700"></span>
+    }
+    else if (IsComputer)
+    {
+        <div class="m-[15px] inline-block h-[20px] w-[20px] cursor-pointer rounded-full bg-blue-600/20 hover:bg-blue-700/40"></div>
+    }
+    else
+    {
+        <div class="m-[15px] inline-block h-[20px] w-[20px] cursor-pointer rounded-full bg-blue-600/20 hover:bg-blue-700/40" @onclick="@(() => OnSpaceClickAsync(new ShipPoint(Row, Col)))"></div>
+    }
+}
+
+@code
+{
+    [Parameter]
+    public int Row { get; set; } = 0;
+
+    [Parameter]
+    public int Col { get; set; } = 0;
+
+    [Parameter]
+    public BoardItem[,] GameBoard { get; set; } = new BoardItem[10, 10];
+
+    [Parameter]
+    public bool IsComputer {get; set; } = false;
+
+    [Parameter]
+    public EventCallback<ShipPoint> OnPegClick { get; set; }
+
+    private async Task OnSpaceClickAsync(ShipPoint shipPoint)
+    {
+        await OnPegClick.InvokeAsync(shipPoint);
+    }
+}
